@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html>
+
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AYUSLOT</title>
+
+  <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #073c9d;
+  color: #fff;
+}
+
+.top-btn {
+  display: flex;
+}
+
+.top-btn a {
+  width: 50%;
+  text-align: center;
+  padding: 15px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.login {
+  background: #9a2323;
+}
+
+.daftar {
+  background: #0a3d91;
+}
+
+.running-text {
+  padding: 10px;
+  text-align: center;
+  border-top: 1px solid red;
+  border-bottom: 1px solid red;
+  font-size: 14px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+}
+
+.logo img {
+  height: 50px;
+}
+
+.account {
+  font-size: 30px;
+}
+
+.search-box {
+  width: 90%;
+  margin: auto;
+  display: flex;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 15px;
+  border: none;
+  outline: none;
+  background: linear-gradient(to right, #ffffff, #ffffff);
+}
+
+.search-box button {
+  width: 60px;
+  border: none;
+  background: #0011ff;
+  color: white;
+}
+
+nav {
+  display: flex;
+  overflow: auto;
+  gap: 10px;
+  padding: 20px;
+  border-top: 1px solid red;
+  border-bottom: 1px solid red;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+.product {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  background: #eaeaea;
+  color: #000;
+}
+
+.product-image {
+  width: 45%;
+}
+
+.product-image img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.product-info {
+  width: 55%;
+}
+
+.product-info h2 {
+  margin-bottom: 20px;
+}
+
+.price {
+  font-size: 48px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+  .product {
+    flex-direction: column;
+  }
+
+  .product-image,
+  .product-info {
+    width: 100%;
+  }
+
+  .price {
+    font-size: 32px;
+  }
+}
+.login,
+.daftar {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: 0.4s ease;
+}
+
+/* Tombol Login Merah Petir */
+.login {
+  background: linear-gradient(135deg, #8b0000, #ff0000, #ff3d3d);
+
+  animation: redThunder 3s ease-in-out infinite;
+
+  box-shadow:
+    0 0 10px rgba(255, 0, 0, 0.6),
+    inset 0 0 10px rgba(255, 255, 255, 0.1);
+}
+
+/* Tombol Daftar Biru Petir */
+.daftar {
+  background: linear-gradient(135deg, #002f8f, #0066ff, #40a9ff);
+
+  animation: blueThunder 3s ease-in-out infinite;
+
+  box-shadow:
+    0 0 10px rgba(0, 102, 255, 0.6),
+    inset 0 0 10px rgba(255, 255, 255, 0.1);
+}
+
+/* Kilau bergerak */
+.login::before,
+.daftar::before {
+  content: '';
+  position: absolute;
+
+  top: 0;
+  left: -120%;
+
+  width: 60%;
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.5),
+    transparent
+  );
+
+  transform: skewX(-25deg);
+
+  animation: shineMove 4s infinite;
+}
+
+/* Petir kecil */
+.login::after,
+.daftar::after {
+  content: '';
+
+  position: absolute;
+
+  top: 50%;
+  right: 10px;
+
+  transform: translateY(-50%);
+
+  font-size: 14px;
+
+  opacity: 0.3;
+
+  animation: lightningBlink 1.5s infinite;
+}
+
+/* Efek Glow Merah */
+@keyframes redThunder {
+  0%,
+  100% {
+    box-shadow:
+      0 0 10px rgba(255, 0, 0, 0.5),
+      0 0 20px rgba(255, 0, 0, 0.4);
+  }
+
+  50% {
+    box-shadow:
+      0 0 20px rgba(255, 0, 0, 0.8),
+      0 0 40px rgba(255, 0, 0, 0.8),
+      0 0 80px rgba(255, 80, 80, 0.8);
+  }
+
+  55% {
+    filter: brightness(1.4);
+  }
+}
+
+/* Efek Glow Biru */
+@keyframes blueThunder {
+  0%,
+  100% {
+    box-shadow:
+      0 0 10px rgba(0, 102, 255, 0.5),
+      0 0 20px rgba(0, 102, 255, 0.4);
+  }
+
+  50% {
+    box-shadow:
+      0 0 20px rgba(0, 102, 255, 0.8),
+      0 0 40px rgba(0, 153, 255, 0.8),
+      0 0 80px rgba(0, 204, 255, 0.8);
+  }
+
+  55% {
+    filter: brightness(1.4);
+  }
+}
+
+/* Kilau menyapu */
+@keyframes shineMove {
+  0% {
+    left: -120%;
+  }
+
+  100% {
+    left: 180%;
+  }
+}
+
+/* Kedipan petir */
+@keyframes lightningBlink {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: translateY(-50%) scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-50%) scale(1.3);
+    text-shadow:
+      0 0 10px #fff,
+      0 0 20px #00ccff;
+  }
+}
+
+/* Hover */
+.login:hover,
+.daftar:hover {
+  transform: translateY(-3px);
+
+  filter: brightness(1.15);
+}
+/* Overlay */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+/* Box */
+.popup-box {
+  width: 320px;
+  background: #111;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+  animation: popup 0.4s ease;
+  position: relative;
+}
+
+/* Banner */
+.popup-banner {
+  width: 100%;
+  display: block;
+}
+
+/* Content */
+.popup-content {
+  padding: 20px;
+  text-align: center;
+  color: white;
+}
+
+.popup-content h3 {
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.popup-content p {
+  font-size: 14px;
+  margin-bottom: 20px;
+  color: #ddd;
+}
+
+/* Button */
+.btn {
+  display: block;
+  text-decoration: none;
+  padding: 14px;
+  margin: 10px 0;
+  border-radius: 30px;
+  font-weight: bold;
+  color: white;
+  transition: 0.3s;
+}
+
+.daftar {
+  background: linear-gradient(to bottom, #1e4fbf, #032d75);
+}
+
+.login {
+  background: linear-gradient(to bottom, #ff2b2b, #a80000);
+}
+
+.btn:hover {
+  transform: scale(1.03);
+}
+
+/* Close */
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  background: rgba(0, 0, 0, 0.5);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Animation */
+@keyframes popup {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.popup-box {
+  position: relative;
+}
+.stats {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.card {
+  flex: 1;
+  background: linear-gradient(135deg, #0d47a1, #1565c0);
+  color: #fff;
+  padding: 18px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+  animation: floatCard 3s ease-in-out infinite;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.03);
+}
+
+.card strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+@keyframes floatCard {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.bonus-box {
+  background: linear-gradient(135deg, #ffb300, #ffc107);
+  padding: 18px;
+  border-radius: 12px;
+  color: #fff;
+  margin-bottom: 15px;
+  box-shadow: 0 0 25px rgba(255, 193, 7, 0.5);
+}
+
+.progress {
+  height: 12px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 30px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: white;
+  animation: bonusMove 4s infinite;
+}
+
+@keyframes bonusMove {
+  0% {
+    width: 5%;
+  }
+  50% {
+    width: 90%;
+  }
+  100% {
+    width: 5%;
+  }
+}
+
+.ai-box {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: linear-gradient(135deg, #e53935, #d81b60);
+  padding: 15px;
+  border-radius: 12px;
+  color: white;
+  box-shadow: 0 0 20px rgba(255, 0, 0, 0.4);
+}
+
+.ai-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #ffc107;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  animation: pulseAI 1.5s infinite;
+}
+
+@keyframes pulseAI {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 rgba(255, 193, 7, 0.8);
+  }
+  50% {
+    transform: scale(1.15);
+    box-shadow: 0 0 30px rgba(255, 193, 7, 1);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 rgba(255, 193, 7, 0.8);
+  }
+}
+.info-panel {
+  padding: 20px;
+  background: #fff;
+  border-radius: 10px;
+}
+
+.harga {
+  font-size: 52px;
+  font-weight: bold;
+  color: #111;
+  margin: 15px 0;
+}
+
+.rating {
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+.fitur {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.fitur div {
+  background: #198754;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.stats {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.card {
+  flex: 1;
+  background: linear-gradient(135deg, #0d47a1, #1565c0);
+  color: #fff;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.card strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 20px;
+}
+
+.bonus-box {
+  background: #fff7e0;
+  border: 2px solid gold;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.progress {
+  height: 12px;
+  background: #ddd;
+  border-radius: 50px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+
+.progress-fill {
+  width: 80%;
+  height: 100%;
+  background: linear-gradient(90deg, #ff9800, #ffd600);
+}
+
+.ai-box {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #eef5ff;
+  border-left: 5px solid #2196f3;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.ai-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #1565c0;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 28px;
+}
+
+.btn-group {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-login,
+.btn-daftar {
+  flex: 1;
+  text-align: center;
+  padding: 15px;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 10px;
+  color: white;
+}
+
+.btn-login {
+  background: linear-gradient(135deg, #ff1744, #d50000);
+}
+
+.btn-daftar {
+  background: linear-gradient(135deg, #2979ff, #1565c0);
+}
+:root {
+  --gold: #ffb300;
+  --gold-light: #ffd54f;
+  --gold-dark: #c88719;
+  --black: #0f0f0f;
+  --black-soft: #1a1a1a;
+  --bronze: #2c1b08;
+}
+.card {
+  flex: 1;
+  background: linear-gradient(135deg, #1b1b1b, #2b2b2b);
+  border: 1px solid rgba(255, 179, 0, 0.4);
+  color: #fff;
+  padding: 15px;
+  border-radius: 12px;
+
+  box-shadow: 0 0 20px rgba(255, 179, 0, 0.15);
+
+  text-align: center;
+
+  transition: 0.4s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+
+  box-shadow: 0 0 30px rgba(255, 179, 0, 0.4);
+}
+
+.card span {
+  color: #ffd54f;
+}
+
+.card strong {
+  display: block;
+  margin-top: 8px;
+
+  color: white;
+
+  font-size: 24px;
+
+  text-shadow: 0 0 10px rgba(255, 179, 0, 0.5);
+}
+.bonus-box {
+  background: linear-gradient(135deg, #2c1b08, #4d2d0b);
+
+  border: 1px solid #ffb300;
+
+  color: white;
+
+  padding: 18px;
+
+  border-radius: 12px;
+
+  box-shadow: 0 0 25px rgba(255, 179, 0, 0.25);
+}
+
+.progress {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.progress-fill {
+  background: linear-gradient(90deg, #ff9800, #ffd54f, #fff176);
+}
+.ai-box {
+  background: linear-gradient(135deg, #181818, #292929);
+
+  border-left: 4px solid #ffb300;
+
+  color: white;
+
+  box-shadow: 0 0 20px rgba(255, 179, 0, 0.15);
+}
+
+.ai-avatar {
+  background: linear-gradient(135deg, #ff9800, #ffd54f);
+
+  color: #111;
+
+  font-weight: bold;
+
+  box-shadow: 0 0 20px rgba(255, 193, 7, 0.6);
+}
+.harga {
+  font-size: 56px;
+
+  font-weight: 900;
+
+  color: #ffb300;
+
+  text-shadow:
+    0 0 10px rgba(255, 179, 0, 0.4),
+    0 0 25px rgba(255, 179, 0, 0.2);
+}
+.info-panel {
+  background: linear-gradient(180deg, #141414, #1e1e1e);
+
+  color: white;
+
+  border-radius: 12px;
+
+  border: 1px solid rgba(255, 179, 0, 0.2);
+
+  box-shadow: 0 0 30px rgba(255, 179, 0, 0.08);
+}
+.account {
+  cursor: pointer;
+  color: #ffb347;
+  font-size: 28px;
+  text-decoration: none;
+
+  transition: 0.3s;
+}
+
+.account:hover {
+  transform: scale(1.1);
+  filter: brightness(1.2);
+}
+.trust-badges {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 8px 14px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 215, 0, 0.08),
+    rgba(255, 255, 255, 0.02)
+  );
+
+  border: 1px solid rgba(255, 215, 0, 0.35);
+
+  border-radius: 30px;
+
+  box-shadow: 0 0 12px rgba(255, 215, 0, 0.15);
+
+  transition: 0.3s;
+}
+
+.trust-item:hover {
+  transform: translateY(-2px);
+
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.35);
+}
+
+.trust-item span {
+  font-size: 16px;
+}
+
+.trust-item p {
+  margin: 0;
+  color: #ffd700;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.jackpot-banner {
+  position: relative;
+  overflow: hidden;
+  margin: 18px 0;
+  padding: 18px 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  background: linear-gradient(135deg, #23333a, #111);
+  border: 2px solid #394b52;
+  border-radius: 10px;
+
+  box-shadow:
+    0 0 18px rgba(255, 196, 0, 0.25),
+    inset 0 0 20px rgba(255, 255, 255, 0.05);
+}
+
+.jackpot-banner::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 7px;
+  border: 2px dotted #ffcc00;
+  animation: lampBlink 0.8s infinite alternate;
+}
+
+@keyframes lampBlink {
+  from {
+    filter: brightness(0.6);
+  }
+  to {
+    filter: brightness(1.8);
+  }
+}
+
+.jackpot-left {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: white;
+  font-weight: bold;
+}
+
+.jackpot-icon {
+  font-size: 26px;
+}
+
+.jackpot-left small {
+  color: #ffd700;
+  font-size: 13px;
+}
+
+.jackpot-total {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: linear-gradient(135deg, #2e3a3f, #1b2428);
+  border-radius: 10px;
+  padding: 12px 18px;
+}
+
+.jackpot-total span {
+  color: #aaa;
+  font-weight: 900;
+  font-size: 16px;
+}
+
+.jackpot-total strong {
+  font-size: 34px;
+  color: white;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.jackpot-total strong::first-letter {
+  color: #ffd700;
+}
+
+@media (max-width: 600px) {
+  .jackpot-banner {
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  .jackpot-total {
+    width: 100%;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .jackpot-total strong {
+    font-size: 26px;
+  }
+}
+.info-panel {
+  padding: 15px;
+}
+
+.site-title {
+  font-size: 32px;
+  font-weight: 900;
+  color: #fff;
+  margin: 0;
+}
+
+.site-desc {
+  color: #ffd700;
+  font-size: 14px;
+  margin: 8px 0 15px;
+}
+
+.deposit-box {
+  background: linear-gradient(135deg, #1a1a1a, #0f0f0f);
+
+  border: 1px solid #ffd700;
+  border-radius: 12px;
+
+  padding: 15px;
+  margin-bottom: 15px;
+
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.25);
+}
+
+.deposit-box span {
+  display: block;
+  color: #ffd700;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.deposit-box h2 {
+  margin-top: 5px;
+  font-size: 42px;
+  color: #fff;
+}
+
+.login-guide {
+  background: linear-gradient(135deg, #0f2348, #09162d);
+
+  border-radius: 12px;
+  padding: 15px;
+
+  border: 1px solid #1e90ff;
+}
+
+.login-guide h3 {
+  margin-bottom: 12px;
+  color: white;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 10px;
+
+  color: white;
+  font-size: 13px;
+}
+
+.step span {
+  width: 28px;
+  height: 28px;
+
+  border-radius: 50%;
+
+  background: #1e90ff;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-weight: bold;
+}
+.quick-menu {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.menu-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  height: 55px;
+
+  text-decoration: none;
+  color: white;
+
+  font-size: 14px;
+  font-weight: 800;
+
+  border-radius: 12px;
+
+  transition: 0.3s;
+}
+
+/* RTP */
+
+.rtp {
+  background: linear-gradient(135deg, #ff9800, #ff5722);
+
+  box-shadow: 0 0 15px rgba(255, 87, 34, 0.4);
+}
+
+/* GACOR */
+
+.gacor {
+  background: linear-gradient(135deg, #ffcc00, #ff9800);
+
+  box-shadow: 0 0 15px rgba(255, 204, 0, 0.4);
+}
+
+/* WA */
+
+.wa {
+  background: linear-gradient(135deg, #00c853, #00e676);
+
+  box-shadow: 0 0 15px rgba(0, 230, 118, 0.4);
+}
+
+/* CHAT */
+
+.chat {
+  background: linear-gradient(135deg, #2196f3, #1565c0);
+
+  box-shadow: 0 0 15px rgba(33, 150, 243, 0.4);
+}
+
+.menu-btn:hover {
+  transform: translateY(-3px);
+
+  filter: brightness(1.1);
+
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.3);
+}
+.quick-menu {
+  width: 100%;
+  max-width: 360px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.quick-btn {
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+  text-decoration: none !important;
+
+  color: white !important;
+  font-size: 12px;
+  font-weight: 900;
+  text-align: center;
+
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+  transition: 0.25s;
+}
+
+.quick-btn:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.12);
+}
+
+.rtp {
+  background: linear-gradient(135deg, #ff7b00, #ff3d00);
+}
+
+.gacor {
+  background: linear-gradient(135deg, #ffd000, #ff9d00);
+  color: #111 !important;
+}
+
+.wa {
+  background: linear-gradient(135deg, #00d46a, #009b4a);
+}
+
+.chat {
+  background: linear-gradient(135deg, #2196f3, #005fd1);
+}
+
+@media (max-width: 420px) {
+  .quick-menu {
+    max-width: 100%;
+  }
+
+  .quick-btn {
+    height: 44px;
+    font-size: 11px;
+  }
+}
+.login-btn {
+  display: block;
+  width: 100%;
+
+  margin-top: 20px;
+  padding: 14px 0;
+
+  text-align: center;
+  text-decoration: none;
+
+  font-size: 16px;
+  font-weight: 900;
+  color: #fff;
+
+  border-radius: 12px;
+
+  background: linear-gradient(135deg, #ff2d2d, #c00000);
+
+  box-shadow: 0 0 15px rgba(255, 0, 0, 0.45);
+
+  transition: 0.3s;
+}
+
+.login-btn:hover {
+  transform: translateY(-2px);
+
+  box-shadow: 0 0 25px rgba(255, 0, 0, 0.7);
+
+  filter: brightness(1.1);
+}
+.mini-action {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 9px;
+}
+
+.mini-btn {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+  text-decoration: none;
+  color: white;
+  font-size: 12px;
+  font-weight: 900;
+
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+  transition: 0.25s;
+}
+
+.mini-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+}
+
+.rtp {
+  background: linear-gradient(135deg, #ff8c00, #ff3d00);
+}
+
+.wa {
+  background: linear-gradient(135deg, #00d46a, #008f45);
+}
+
+.chat {
+  background: linear-gradient(135deg, #2196f3, #005bd1);
+}
+.search-box {
+  width: 92%;
+  margin: 15px auto;
+
+  display: flex;
+  align-items: center;
+
+  background: white;
+
+  border-radius: 12px;
+
+  overflow: hidden;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.search-box input {
+  flex: 1;
+
+  border: none;
+  outline: none;
+
+  padding: 14px 16px;
+
+  font-size: 14px;
+
+  color: #333;
+}
+
+.search-box button {
+  width: 60px;
+  height: 48px;
+
+  border: none;
+
+  cursor: pointer;
+
+  color: white;
+
+  font-size: 18px;
+
+  background: linear-gradient(135deg, #0066ff, #001dff);
+
+  transition: 0.3s;
+}
+
+.search-box button:hover {
+  filter: brightness(1.1);
+}
+.search-box {
+  width: 92%;
+  margin: 15px auto;
+
+  display: flex;
+  align-items: center;
+
+  background: white;
+
+  border-radius: 12px;
+
+  overflow: hidden;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.search-box input {
+  flex: 1;
+
+  border: none;
+  outline: none;
+
+  padding: 14px 16px;
+
+  font-size: 14px;
+
+  color: #333;
+}
+
+.search-box button {
+  width: 60px;
+  height: 48px;
+
+  border: none;
+
+  cursor: pointer;
+
+  color: white;
+
+  font-size: 18px;
+
+  background: linear-gradient(135deg, #0066ff, #001dff);
+
+  transition: 0.3s;
+}
+
+.search-box button:hover {
+  filter: brightness(1.1);
+}
+.search-box button {
+  width: 60px;
+  height: 48px;
+
+  border: none;
+
+  cursor: pointer;
+
+  color: #111;
+
+  font-size: 18px;
+
+  background: linear-gradient(135deg, #ffd700, #ff9900);
+
+  box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.4);
+}
+.vip-menu {
+  width: 95%;
+  margin: 12px auto;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vip-menu a {
+  text-decoration: none;
+
+  padding: 10px 16px;
+
+  border-radius: 50px;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  color: white;
+
+  background: linear-gradient(135deg, #0b1d55, #001b77);
+
+  border: 1px solid rgba(255, 215, 0, 0.4);
+
+  transition: 0.3s;
+
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.25);
+}
+
+.vip-menu a:hover {
+  transform: translateY(-2px);
+
+  background: linear-gradient(135deg, #ffd700, #ff9900);
+
+  color: #111;
+
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+}
+
+/* tombol aktif */
+
+.vip-menu .active {
+  background: linear-gradient(135deg, #ffd700, #ff9900);
+
+  color: #111;
+
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+}
+
+  </style>
+
+  
+</head>
+<body>
+  <link rel="stylesheet" href="style.css">
+
+<div class="top-btn">
+    <a href="https://domain-login.com"
+       target="_blank"
+       class="login">
+       LOGIN
+    </a>
+
+    <a href="https://domain-daftar.com"
+       target="_blank"
+       class="daftar">
+       DAFTAR
+    </a>
+</div>
+
+<header>
+    <div class="logo">
+        <img src="https://ayuslotpro.com/images/logoweb.png
+" alt="Logo">
+    </div>
+
+    <a href="https://link-login-VGO303.com"
+   target="_blank"
+   class="account">
+   🔒
+</a>
+</header>
+
+<div class="search-box">
+
+    <input
+        type="text"
+        placeholder="Cari produk..."
+    >
+
+    <button>
+        🔍
+    </button>
+
+</div>
+
+<nav class="vip-menu">
+
+    <a href="#">All Designs</a>
+
+    <a href="#" class="active">
+        AYUSLOT
+    </a>
+
+    <a href="#">
+        SLOT GACOR
+    </a>
+
+    <a href="#">
+        SLOT ONLINE
+    </a>
+
+    <a href="#">
+        BANDAR SLOT
+    </a>
+
+    <a href="#">
+        AGEN SLOT4D
+    </a>
+
+</nav>
+
+<section class="product">
+    <div class="product-image">
+        <img src="https://i.ibb.co/HDJdJw6m/vgo303-Image-4-Jun-2026-01-09-52.png" alt="">
+    </div>
+<div class="login-guide">
+
+    <h3>📖 CARA LOGIN</h3>
+
+    <div class="step">
+        <span>1</span>
+        Klik tombol LOGIN
+    </div>
+
+    <div class="step">
+        <span>2</span>
+        Masukkan Username & Password
+    </div>
+
+    <div class="step">
+        <span>3</span>
+        Mulai Bermain & Klaim Bonus
+    </div>
+
+    <a href="https://link-login-VGO303.com"
+       target="_blank"
+       class="login-btn">
+       LOGIN SEKARANG
+    </a><div class="mini-action">
+  <a href="rtp.html" class="mini-btn rtp">RTP GAME</a>
+
+  <a href="https://wa.me/6281234567890" target="_blank" class="mini-btn wa">
+     WHATSAPP
+  </a>
+
+  <a href="https://domainanda.com/livechat" target="_blank" class="mini-btn chat">
+    LIVE CHAT
+  </a>
+</div>
+
+</div>
+
+</div>
+</section>
+<!-- POPUP -->
+<div id="popup" class="popup-overlay">
+    <div class="popup-box">
+
+        <span class="close-btn" onclick="closePopup()">✖</span>
+
+        <img src="https://i.ibb.co/HDJdJw6m/vgo303.png" alt="Promo" class="popup-banner">
+
+        <div class="popup-content">
+            <h3>AYUSLOT</h3>
+            <p>
+                Link Login Bandar Slot Online Terpercaya
+            </p>
+
+            <a href="#" class="btn daftar">DAFTAR</a>
+            <a href="#" class="btn login">LOGIN</a>
+        </div>
+
+    </div>
+</div><div class="info-panel">
+
+    <h1 class="site-title">
+        AYUSLOT
+    </h1>
+
+    <p class="site-desc">
+        Platform Slot Online Premium & Terpercaya
+    </p>
+
+    <div class="deposit-box">
+        <span>💰 MINIMAL DEPOSIT</span>
+        <h2>IDR 10.000</h2>
+    </div>
+
+ <div class="jackpot-banner">
+  <div class="lamp-border"></div>
+
+  <div class="jackpot-left">
+    <span class="jackpot-icon">💰</span>
+    <small>JACKPOT LIVE</small>
+  </div>
+
+  <div class="jackpot-total">
+    <span>TOTAL JACKPOT</span>
+    <strong id="jackpotNumber">IDR 148.318.200</strong>
+  </div>
+</div>
+
+  <div class="feature-card">
+    <div class="icon">🔒</div>
+    <div>
+      <h4>Deposit Cepat</h4>
+      <p>Proses otomatis 24 jam</p>
+    </div>
+  </div>
+<script>
+const jackpotEl =
+document.getElementById("jackpotNumber");
+
+let jackpot = 148318200;
+
+function updateJackpot(){
+
+    // Naik random
+    let increase =
+    Math.floor(Math.random()*150000)+1000;
+
+    jackpot += increase;
+
+    jackpotEl.innerHTML =
+    "IDR " +
+    jackpot.toLocaleString("id-ID");
+}
+
+// Tampilkan pertama kali
+updateJackpot();
+
+// Update setiap 1 detik
+setInterval(updateJackpot,1000);
+</script>
+  <div class="feature-card">
+    <div class="icon">⚡</div>
+    <div>
+      <h4>Withdraw Kilat</h4>
+      <p>Pencairan cepat & aman</p>
+    </div>
+  </div>
+
+  <div class="feature-card">
+    <div class="icon">🎧</div>
+    <div>
+      <h4>Support 24 Jam</h4>
+      <p>Customer service selalu aktif</p>
+    </div>
+  </div>
+</div>
+<style>
+.features{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin:18px auto;
+  width:95%;
+}
+
+.feature-card{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:14px 16px;
+
+  background:linear-gradient(135deg,#0f8f50,#056b3b);
+  border:1px solid rgba(255,215,0,.45);
+  border-radius:10px;
+
+  color:white;
+  box-shadow:
+    0 0 10px rgba(0,255,120,.25),
+    inset 0 0 10px rgba(255,255,255,.08);
+
+  transition:.3s;
+}
+
+.feature-card:hover{
+  transform:translateY(-4px);
+  box-shadow:
+    0 0 18px rgba(0,255,120,.45),
+    0 0 25px rgba(255,215,0,.2);
+}
+
+.icon{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  background:rgba(0,0,0,.3);
+  box-shadow:0 0 12px rgba(255,255,255,.25);
+  font-size:18px;
+}
+
+.feature-card h4{
+  margin:0;
+  font-size:14px;
+  font-weight:800;
+}
+
+.feature-card p{
+  margin:3px 0 0;
+  font-size:11px;
+  opacity:.85;
+}
+
+@media(max-width:600px){
+  .features{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+
+    </div>
+<section class="stats-section">
+
+  <div class="stat-card">
+    <div class="stat-title">
+      <span class="live-dot"></span>
+      LIVE ONLINE
+    </div>
+    <div class="stat-number" data-target="12458">0</div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-title">👤 MEMBER AKTIF</div>
+    <div class="stat-number" data-target="3287">0</div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-title">💰 JACKPOT</div>
+    <div class="stat-number money" data-target="1245">IDR 0M</div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-title">🏆 WD HARI INI</div>
+    <div class="stat-number money" data-target="6">IDR 0M</div>
+  </div>
+
+</section>
+
+<style>
+.stats-section{
+  width:95%;
+  max-width:1200px;
+  margin:25px auto;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+
+.stat-card{
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at top,
+    rgba(255,215,0,.12),
+    transparent 60%),
+    linear-gradient(145deg,#1b1b1b,#101010);
+
+  border:1px solid rgba(255,215,0,.55);
+  border-radius:14px;
+  padding:18px 10px;
+  text-align:center;
+  color:white;
+
+  box-shadow:
+    0 0 10px rgba(255,215,0,.25),
+    inset 0 0 15px rgba(255,255,255,.04);
+
+  transition:.3s;
+}
+
+.stat-card:hover{
+  transform:translateY(-5px);
+  box-shadow:
+    0 0 18px rgba(255,215,0,.55),
+    0 0 35px rgba(255,215,0,.25);
+}
+
+.stat-card::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-100%;
+  width:80%;
+  height:100%;
+  background:linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,.25),
+    transparent
+  );
+  animation:shine 4s infinite;
+}
+
+@keyframes shine{
+  0%{left:-100%;}
+  45%{left:120%;}
+  100%{left:120%;}
+}
+
+.stat-title{
+  font-size:13px;
+  font-weight:bold;
+  color:#ffd84d;
+  margin-bottom:8px;
+}
+
+.stat-number{
+  font-size:24px;
+  font-weight:900;
+  color:white;
+  text-shadow:
+    0 0 8px rgba(255,255,255,.5),
+    0 0 16px rgba(255,215,0,.4);
+}
+
+.live-dot{
+  display:inline-block;
+  width:9px;
+  height:9px;
+  background:#00ff66;
+  border-radius:50%;
+  margin-right:5px;
+  box-shadow:0 0 10px #00ff66;
+  animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+  0%{opacity:1; transform:scale(1);}
+  50%{opacity:.4; transform:scale(1.4);}
+  100%{opacity:1; transform:scale(1);}
+}
+
+@media(max-width:768px){
+  .stats-section{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:420px){
+  .stats-section{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+
+<script>
+const counters = document.querySelectorAll(".stat-number");
+
+counters.forEach(counter => {
+  const target = +counter.getAttribute("data-target");
+  let current = 0;
+  const speed = target / 80;
+
+  const updateCounter = () => {
+    current += speed;
+
+    if(current < target){
+      if(counter.classList.contains("money")){
+        counter.innerText = "IDR " + Math.floor(current) + "M";
+      }else{
+        counter.innerText = Math.floor(current).toLocaleString("id-ID");
+      }
+
+      requestAnimationFrame(updateCounter);
+    }else{
+      if(counter.classList.contains("money")){
+        counter.innerText = "IDR " + target.toLocaleString("id-ID") + "M";
+      }else{
+        counter.innerText = target.toLocaleString("id-ID");
+      }
+    }
+  };
+
+  updateCounter();
+});
+</script>
+
+  <script>
+    document.querySelector('.close-btn').addEventListener('click', function(){
+    document.getElementById('popup').style.display = 'none';
+});
+
+  </script>
+</body>
+</html>
